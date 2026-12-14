@@ -38,3 +38,10 @@ Copy-Item app\build\outputs\apk\release\app-release.apk dist\Cafeine-<version>.a
 - **Notification** : Android exige une notification pour le service, et la tasse de la barre d'état n'existe que par elle. « Notification à balayer » (`setOngoing(false)`, Android 14+) : Caféine continue, la tasse disparaît avec. Pas vérifié par un vrai balayage.
 - Tests par adb : lancer avec `am start -n io.github.deepwaters82.cafeine/.MainActivity`, **pas `monkey`** (il injecte un toucher au hasard : il a coupé « Luminosité normale » au premier essai). uiautomator peut lire des textes en retard : se fier aux captures. `cmd statusbar click-tile io.github.deepwaters82.cafeine/.CafeineTile` ne marche que si la tuile est ajoutée.
 - Vérifié sur le Nothing (Android 16) : verrou clair, sans limite, 2 min (arrêt seul à la fin, verrou et notification retirés), choix des durées, réglages. Pas vérifié : arrêt sur batterie faible, arrêt par Marche/Arrêt, notification balayée.
+
+## Publication (0.1.0, 2026-12-14)
+
+- Dépôt public https://github.com/DeepWaters82/Cafeine (GPL-3.0, branche `main`, identité locale `DeepWaters82` + adresse noreply). `dist/` et les clés ne sont pas suivis.
+- Livrer une version : monter `versionCode`/`versionName`, ajouter `fastlane/metadata/android/<langue>/changelogs/<versionCode>.txt`, compiler, vérifier la signature (`apksigner verify --print-certs`), copier dans `dist`, commit + étiquette `v<version>` + push, `gh release create v<version> dist\Cafeine-<version>.apk --repo DeepWaters82/Cafeine` (notes en français), puis `gh workflow run fdroid.yml --repo DeepWaters82/Still` (sinon le cron quotidien la prend). Publier demande l'accord de l'utilisateur.
+- **F-Droid** : dans le dépôt de Still (« Still, Andromate et Caféine », `https://deepwaters82.github.io/Still/repo`), voir `APPS` dans `Still/.github/workflows/fdroid.yml` et `Still/fdroid/metadata/io.github.deepwaters82.cafeine.yml`.
+- Captures (`fastlane/.../images/phoneScreenshots/1-4.png`, mêmes images dans les deux langues) : Nothing, actif, inactif, réglages, choix des durées.
