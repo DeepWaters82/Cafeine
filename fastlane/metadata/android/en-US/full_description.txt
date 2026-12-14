@@ -1,0 +1,10 @@
+<p>Caféine keeps the screen on for as long as you need: 2 min, 5 min, 10 min or indefinitely. French interface, Material You.</p>
+
+<ul>
+<li><b>Quick settings tile</b>: a tap starts the default duration (or stops), a long press offers the other durations. The remaining time shows under the tile.</li>
+<li><b>Notification</b> with a countdown, Stop and +5 min buttons; the status bar cup can be hidden and the notification can be swiped away.</li>
+<li><b>Automatic stops</b>: when the time is up, when the screen turns off (power button) and when the battery drops to 20 % while unplugged.</li>
+<li>Normal brightness or dimmed screen while kept on.</li>
+</ul>
+
+<p>No Internet permission, no dependencies: the APK is about 65 KB.</p>

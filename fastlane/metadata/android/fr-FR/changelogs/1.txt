@@ -1,0 +1,1 @@
+Première version : tuile avec durée par défaut et choix des durées, compte à rebours, arrêts automatiques (écran éteint, batterie à 20 %).

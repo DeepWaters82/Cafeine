@@ -1,0 +1,1 @@
+Keep the screen on for 2, 5, 10 min or indefinitely, from a tile

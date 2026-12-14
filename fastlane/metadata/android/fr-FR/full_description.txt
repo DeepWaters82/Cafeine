@@ -1,0 +1,10 @@
+<p>Caféine garde l’écran allumé le temps qu’il faut : 2 min, 5 min, 10 min ou sans limite. Interface en français, en Material You.</p>
+
+<ul>
+<li><b>Tuile des réglages rapides</b> : un appui lance la durée par défaut (ou arrête), un appui long propose les autres durées. Le temps restant s’affiche sous la tuile.</li>
+<li><b>Notification</b> avec compte à rebours, boutons Arrêter et +5 min ; la tasse dans la barre d’état peut être masquée, la notification peut être balayée.</li>
+<li><b>Arrêts automatiques</b> : à la fin de la durée, à l’extinction de l’écran (bouton Marche/Arrêt) et quand la batterie descend à 20 % hors charge.</li>
+<li>Luminosité normale ou écran tamisé pendant le maintien.</li>
+</ul>
+
+<p>Aucune autorisation Internet, aucune dépendance : l’APK pèse environ 65 Ko.</p>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avant Android 12 : pas de couleurs dynamiques, thème café. -->
+<resources>
+    <color name="primary">@color/cafe_primary</color>
+    <color name="on_primary">@color/cafe_on_primary</color>
+    <color name="primary_container">@color/cafe_primary_container</color>
+    <color name="on_primary_container">@color/cafe_on_primary_container</color>
+    <color name="secondary_container">@color/cafe_secondary_container</color>
+    <color name="on_secondary_container">@color/cafe_on_secondary_container</color>
+    <color name="tertiary_container">@color/cafe_tertiary_container</color>
+    <color name="on_tertiary_container">@color/cafe_on_tertiary_container</color>
+    <color name="surface">@color/cafe_surface</color>
+    <color name="surface_container">@color/cafe_surface_container</color>
+    <color name="surface_container_high">@color/cafe_surface_container_high</color>
+    <color name="surface_container_highest">@color/cafe_surface_container_highest</color>
+    <color name="on_surface">@color/cafe_on_surface</color>
+    <color name="on_surface_variant">@color/cafe_on_surface_variant</color>
+    <color name="outline">@color/cafe_outline</color>
+    <color name="outline_variant">@color/cafe_outline_variant</color>
+</resources>

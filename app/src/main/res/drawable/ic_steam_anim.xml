@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tasse dont la vapeur monte : animée dans la barre d’état quand le système le permet. -->
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="false">
+    <item android:drawable="@drawable/ic_steam1" android:duration="450" />
+    <item android:drawable="@drawable/ic_steam2" android:duration="450" />
+    <item android:drawable="@drawable/ic_steam3" android:duration="450" />
+</animation-list>

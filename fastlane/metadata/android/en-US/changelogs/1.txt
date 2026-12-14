@@ -1,0 +1,1 @@
+First release: tile with default duration and duration picker, countdown, automatic stops (screen off, battery at 20 %).
