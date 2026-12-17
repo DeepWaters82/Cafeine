@@ -226,10 +226,13 @@ fun Context.card(color: Int, pad: Int = 20): LinearLayout = LinearLayout(this).a
  * Elle s'étire dans sa rangée (poids 1) pour que les quatre durées tiennent sur une ligne.
  */
 fun Context.chip(label: String, selected: Boolean, p: Pal, click: (View) -> Unit): TextView = text(14f, 0, Type.medium).apply {
-  text = if (selected) "✓  $label" else label
+  text = if (selected) "✓ $label" else label
   gravity = Gravity.CENTER
   minHeight = dpi(40)
-  setPadding(dpi(8), 0, dpi(8), 0)
+  maxLines = 1
+  setPadding(dpi(4), 0, dpi(4), 0)
+  // Texte réduit au besoin (grande taille de police du système) plutôt que coupé en « 10 … ».
+  setAutoSizeTextTypeUniformWithConfiguration(9, 14, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
   val fg = if (selected) p.onSecondaryContainer else p.onSurfaceVariant
   setTextColor(fg)
   background = if (selected) ripple(fg, dp(12f), p.secondaryContainer)

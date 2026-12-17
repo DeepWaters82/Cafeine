@@ -145,6 +145,11 @@ class MainActivity : Activity() {
       stateTitle.setTextColor(fg)
       stateDetail.setTextColor(if (active) withAlpha(fg, 0.85f) else p.onSurfaceVariant)
       cupBox.background = rounded(if (active) p.primary else p.surface, dp(48f))
+      // Le dessin (24 unités) n'est pas centré : tasse seule de x 3 à 20, y 10 à 21 ; avec la vapeur, y 3 à 21.
+      // On décale l'image pour centrer ce qui est visible dans le rond (52 dp = 24 unités).
+      val unit = dp(52f) / 24f
+      cup.translationX = 0.5f * unit
+      cup.animate().translationY(if (active) 0f else -3.5f * unit).setDuration(400).setInterpolator(Motion.standard).start()
       if (active) {
         // La vapeur monte en continu tant que l'écran est maintenu.
         cup.setImageResource(R.drawable.ic_steam_anim)
@@ -179,7 +184,7 @@ class MainActivity : Activity() {
     Prefs.DURATIONS.forEachIndexed { i, m ->
       val running = active && m == Prefs.lastMinutes
       startRow.addView(chip(chipLabel(m), running, p) { start(m) },
-        lp(0, WRAP, 1f).margins(l = if (i > 0) dpi(4) else 0, r = if (i < 3) dpi(4) else 0))
+        lp(0, dpi(40), 1f).margins(l = if (i > 0) dpi(4) else 0, r = if (i < 3) dpi(4) else 0))
     }
   }
 
@@ -222,7 +227,7 @@ class MainActivity : Activity() {
         Prefs.defaultMinutes = m
         Awake.syncTile(this)
         render()
-      }, lp(0, WRAP, 1f).margins(l = if (i > 0) dpi(4) else 0, r = if (i < 3) dpi(4) else 0))
+      }, lp(0, dpi(40), 1f).margins(l = if (i > 0) dpi(4) else 0, r = if (i < 3) dpi(4) else 0))
     }
   }
 
@@ -269,7 +274,7 @@ class MainActivity : Activity() {
     sbm.requestAddTileService(
       ComponentName(this, CafeineTile::class.java),
       getString(R.string.tile_label),
-      Icon.createWithResource(this, R.drawable.ic_cup),
+      Icon.createWithResource(this, R.drawable.ic_tile_cup),
       mainExecutor
     ) { result ->
       val msg = when (result) {

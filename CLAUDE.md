@@ -35,11 +35,13 @@ Copy-Item app\build\outputs\apk\release\app-release.apk dist\Cafeine-<version>.a
 ## Points d'attention
 
 - **Tuile et panneau** : un appui ne ferme pas le panneau (vérifié sur le Nothing). L'appui long ouvre `DurationActivity`, et Android ferme alors toujours le panneau (ouverture d'une activité) : choix de l'utilisateur de garder l'appui = durée par défaut plutôt qu'un menu par-dessus le panneau (`TileService.showDialog`).
-- **Notification** : Android exige une notification pour le service, et la tasse de la barre d'état n'existe que par elle. « Notification à balayer » (`setOngoing(false)`, Android 14+) : Caféine continue, la tasse disparaît avec. Pas vérifié par un vrai balayage.
+- **Notification** : Android exige une notification pour le service, et la tasse de la barre d'état n'existe que par elle. Android 14+ laisse balayer toute notification de service, même `setOngoing(true)` : option « Notification à balayer » décochée, `setDeleteIntent` → `ACTION_DISMISSED` la repose aussitôt (vérifié sur le Pixel 10a, ~12 ms) ; cochée, elle part et Caféine continue sans la tasse (vérifié).
+- **Tuile** : `ic_cup` = la tasse du logo sans vapeur, mêmes tracés et même place que `ic_steam1-3` : à l'activation, seule la vapeur s'ajoute (demandé par l'utilisateur). Dans la tuile : `ic_tile_cup` et `ic_tile_steam1-3`, mêmes dessins agrandis ×1,2 (taille des icônes du système, demandé en 0.1.1).
+- Puces de durée : texte réduit automatiquement (14 → 9 sp, hauteur fixe 40 dp) ; avec la police à 130 % du Pixel, elles étaient coupées (« 10 … »).
 - Tests par adb : lancer avec `am start -n io.github.deepwaters82.cafeine/.MainActivity`, **pas `monkey`** (il injecte un toucher au hasard : il a coupé « Luminosité normale » au premier essai). uiautomator peut lire des textes en retard : se fier aux captures. `cmd statusbar click-tile io.github.deepwaters82.cafeine/.CafeineTile` ne marche que si la tuile est ajoutée.
 - Vérifié sur le Nothing (Android 16) : verrou clair, sans limite, 2 min (arrêt seul à la fin, verrou et notification retirés), choix des durées, réglages. Pas vérifié : arrêt sur batterie faible, arrêt par Marche/Arrêt, notification balayée.
 
-## Publication (0.1.0, 2026-12-14)
+## Publication (0.1.0, 2026-12-14 ; 0.1.1, 2026-12-17)
 
 - Dépôt public https://github.com/DeepWaters82/Cafeine (GPL-3.0, branche `main`, identité locale `DeepWaters82` + adresse noreply). `dist/` et les clés ne sont pas suivis.
 - Livrer une version : monter `versionCode`/`versionName`, ajouter `fastlane/metadata/android/<langue>/changelogs/<versionCode>.txt`, compiler, vérifier la signature (`apksigner verify --print-certs`), copier dans `dist`, commit + étiquette `v<version>` + push, `gh release create v<version> dist\Cafeine-<version>.apk --repo DeepWaters82/Cafeine` (notes en français), puis `gh workflow run fdroid.yml --repo DeepWaters82/Still` (sinon le cron quotidien la prend). Publier demande l'accord de l'utilisateur.

@@ -35,6 +35,8 @@ class AwakeService : Service() {
     const val ACTION_START = "io.github.deepwaters82.cafeine.START"
     const val ACTION_STOP = "io.github.deepwaters82.cafeine.STOP"
     const val ACTION_EXTEND = "io.github.deepwaters82.cafeine.EXTEND"
+    // Notification balayée : reposée si l'option « Notification à balayer » est décochée.
+    const val ACTION_DISMISSED = "io.github.deepwaters82.cafeine.DISMISSED"
     private const val NOTIF_ID = 1
     private const val CH_VISIBLE = "active"
     private const val CH_QUIET = "quiet"
@@ -78,6 +80,10 @@ class AwakeService : Service() {
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     when (intent?.action) {
       ACTION_STOP -> { finishNow(); return START_NOT_STICKY }
+      ACTION_DISMISSED -> {
+        if (!Prefs.dismissible && Awake.isActive(this)) notifyNow(false)
+        return START_STICKY
+      }
       ACTION_EXTEND -> {
         val u = Prefs.until
         if (u > 0L) Prefs.until = maxOf(u, System.currentTimeMillis()) + 5 * 60_000L
@@ -201,6 +207,8 @@ class AwakeService : Service() {
       .setContentText(text)
       // Balayable si choisi (Android 14+) : le service continue sans notification.
       .setOngoing(!Prefs.dismissible)
+      // Android 14+ laisse balayer même une notification « ongoing » : on la repose si l'option est décochée.
+      .setDeleteIntent(PendingIntent.getService(this, 3, Intent(this, AwakeService::class.java).setAction(ACTION_DISMISSED), PendingIntent.FLAG_IMMUTABLE))
       .setOnlyAlertOnce(true)
       .setCategory(Notification.CATEGORY_STATUS)
       .setContentIntent(open)

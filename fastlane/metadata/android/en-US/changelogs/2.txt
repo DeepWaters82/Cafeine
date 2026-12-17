@@ -1,0 +1,4 @@
+- Tile: logo cup, larger; only the steam appears when it turns on.
+- Notification: when « swipeable » is off, it comes back if swiped away (Android 14+).
+- Cup better centered on the home page.
+- Durations readable with a large font size.

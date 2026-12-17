@@ -1,0 +1,4 @@
+- Tuile : tasse du logo, plus grande ; à l'activation, seule la vapeur s'ajoute.
+- Notification : si « Notification à balayer » est décochée, elle revient quand on la balaie (Android 14+).
+- Tasse mieux centrée sur la page d'accueil.
+- Durées lisibles avec une grande taille de police.

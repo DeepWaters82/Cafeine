@@ -61,10 +61,10 @@ class CafeineTile : TileService() {
     tile.label = getString(R.string.tile_label)
     // La vapeur monte quelques secondes après l'activation (une image par seconde).
     val frame = if (active && steamStep in 0..5) {
-      intArrayOf(R.drawable.ic_steam2, R.drawable.ic_steam3, R.drawable.ic_steam1)[steamStep++ % 3]
+      intArrayOf(R.drawable.ic_tile_steam2, R.drawable.ic_tile_steam3, R.drawable.ic_tile_steam1)[steamStep++ % 3]
     } else {
       steamStep = -1
-      if (active) R.drawable.ic_steam1 else R.drawable.ic_cup
+      if (active) R.drawable.ic_tile_steam1 else R.drawable.ic_tile_cup
     }
     tile.icon = Icon.createWithResource(this, frame)
     val remaining = Awake.remainingMs(this)
